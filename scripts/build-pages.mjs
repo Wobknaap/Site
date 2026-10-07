@@ -94,11 +94,11 @@ function articleList(items) {
     return `<article class="article-row">
       <span class="article-number">${String(index + 1).padStart(2, "0")}</span>
       <div class="article-copy">
-        <div class="article-meta"><span>${escapeHtml(article.type)}${article.source !== "Eigen site" ? ` · Geschreven voor ${escapeHtml(article.source)}` : ""}</span><time>${escapeHtml(article.date)}</time>${external ? `<span class="external-notice">Lees op ${escapeHtml(article.source)} ↗<br>Opent in een nieuw tabblad</span>` : ""}<div class="article-tags" aria-label="Onderwerpen">${article.tags.map((tag) => `<span class="article-tag">${escapeHtml(tag)}</span>`).join("")}</div></div>
+        <div class="article-meta"><span>${escapeHtml(article.type)}</span><time>${escapeHtml(article.date)}</time></div>
         <h2><a href="${escapeHtml(url)}"${externalProps}>${articleTitle(article)}</a></h2>
         <p>${escapeHtml(article.excerpt)}</p>
       </div>
-      <a class="article-link" href="${escapeHtml(url)}"${externalProps}>${external ? "Bron ↗" : "Lees ↗"}</a>
+      <a class="article-link" href="${escapeHtml(url)}"${externalProps}>${external ? `Lees bij ${escapeHtml(article.source)} ↗` : "Lees ↗"}</a>
     </article>`;
   }).join("")}</div>`;
 }
@@ -136,13 +136,12 @@ await writeRoute("/", layout({
     <h1 id="intro-title">Hoi, ik ben Wob.</h1>
     <p class="personal-lead">Ik schrijf, bouw en onderzoek om beter te begrijpen hoe technologie ons leven verandert.</p>
     <p>Ik studeer Data Science aan de TU/e en Tilburg University. Bij De AI Workshop maak ik AI praktisch voor organisaties; voor Cursor schrijf ik over het studentenleven, onderwijs en de wereld daarbuiten.</p>
-    <p>Hier komen die interesses samen: in artikelen, eigen projecten en onderzoek. Van taalmodellen tot de aanbiedingen bij de supermarkt.</p>
     <a class="underlined-link" href="${href("/over/")}">Meer over mij en mijn ervaring →</a>
   </div>
   <figure class="personal-portrait"><img src="${href("/images/wob-knaap.jpg")}" alt="Portret van Wob Knaap" width="600" height="750" /><figcaption>Wob Knaap · Eindhoven</figcaption></figure>
 </section>
 <section class="selected-work page-wrap" aria-labelledby="work-title">
-  <div class="personal-section-heading"><div><p class="eyebrow">Van nieuwsgierigheid naar een project</p><h2 id="work-title">Wat ik maak en onderzoek</h2></div><a class="underlined-link" href="${href("/projecten/")}">Alle projecten →</a></div>
+  <div class="personal-section-heading"><div><h2 id="work-title">Projecten</h2></div><a class="underlined-link" href="${href("/projecten/")}">Alle projecten →</a></div>
   <div class="selected-grid">
     <article class="selected-card"><a class="work-image" href="${href("/projecten/appie-sniper/")}" aria-label="Bekijk Appie Sniper"><img src="${href("/images/appie/dashboard.webp")}" alt="Het Appie Sniper-dashboard met aanbiedingen van Albert Heijn" loading="lazy" /></a><p class="eyebrow">Persoonlijk project · Data &amp; web</p><h3><a href="${href("/projecten/appie-sniper/")}">Appie Sniper</a></h3><p>Wanneer vind je de beste supermarktkoopjes? Ik bouwde een datapipeline en dashboard om patronen in het Laatste Kans-aanbod van Albert Heijn zichtbaar te maken.</p><a class="underlined-link" href="${href("/projecten/appie-sniper/")}">Bekijk het project →</a></article>
     <article class="selected-card"><a class="work-image research-image" href="${href("/projecten/thematic-structures-of-deception/")}" aria-label="Bekijk mijn onderzoek naar taal en misleiding"><img src="${href("/images/project-titles/thematic-structures-of-deception.webp")}" alt="Thematic Structures of Deception" loading="lazy" /></a><p class="eyebrow">Bacheloronderzoek · Taal &amp; AI</p><h3><a href="${href("/projecten/thematic-structures-of-deception/")}">Wat taal over leugens vertelt</a></h3><p>Voor mijn bacheloronderzoek gebruikte ik NLP en topic modeling om te onderzoeken hoe de context van een leugen samenhangt met de onderwerpen waarover mensen schrijven.</p><a class="underlined-link" href="${href("/projecten/thematic-structures-of-deception/")}">Bekijk het onderzoek →</a></article>
@@ -197,7 +196,7 @@ await writeRoute("/over", layout({
   <figure><img src="${href("/images/wob-knaap.jpg")}" alt="Portret van Wob Knaap" /><figcaption>Wob Knaap · 2024</figcaption></figure>
 </section>
 <section class="experience-section page-wrap" aria-labelledby="experience-title"><div class="personal-section-heading"><div><p class="eyebrow">Naast studie en werk</p><h2 id="experience-title">Organiseren en verantwoordelijkheid nemen</h2></div></div>
-  <div class="experience-grid"><article><p class="eyebrow">2023–2024</p><h3>Praeses van het Eindhovens Studenten Corps</h3><p>Ik leidde het fulltime bestuur van een vereniging met ruim 400 leden. Ik droeg de eindverantwoordelijkheid voor strategie, dagelijkse organisatie, financiën en externe vertegenwoordiging.</p></article><article><p class="eyebrow">2021–2022</p><h3>Voorzitter van Business Core Eindhoven</h3><p>Ik leidde de commissie die twee grote carrière-evenementen organiseerde, naast bedrijfslunches en case-avonden. Daarbij bracht ik studenten en bedrijven bij elkaar.</p></article><article><p class="eyebrow">2023–2025</p><h3>Voorzitter en Raad van Advies bij DAS</h3><p>Bij universiteitsraadpartij De Ambitieuze Student was ik eerst voorzitter en vervolgens lid van de Raad van Advies. Ik werkte mee aan de strategie en continuïteit van de organisatie.</p></article><article><p class="eyebrow">2022–2023</p><h3>Vrijwilligerscoördinator bij Oma’s Soep</h3><p>Ik ontwikkelde samenwerkingen met studentenorganisaties om meer vrijwilligers te betrekken bij het tegengaan van eenzaamheid onder ouderen in Eindhoven.</p></article></div>
+  <div class="experience-grid"><article><p class="eyebrow">2023–2024</p><h3>President Eindhovens Studenten Corps</h3><p>Ik leidde het fulltime bestuur van een vereniging met ruim 400 leden. Ik droeg de eindverantwoordelijkheid voor strategie, dagelijkse organisatie, financiën en externe vertegenwoordiging.</p></article><article><p class="eyebrow">2021–2022</p><h3>Voorzitter van Business Core Eindhoven</h3><p>Ik leidde de commissie die twee grote carrière-evenementen organiseerde, naast bedrijfslunches en case-avonden. Daarbij bracht ik studenten en bedrijven bij elkaar.</p></article><article><p class="eyebrow">2023–2025</p><h3>Voorzitter en Raad van Advies bij DAS</h3><p>Bij universiteitsraadpartij De Ambitieuze Student was ik eerst voorzitter en vervolgens lid van de Raad van Advies. Ik werkte mee aan de strategie en continuïteit van de organisatie.</p></article><article><p class="eyebrow">2022–2023</p><h3>Vrijwilligerscoördinator bij Oma’s Soep</h3><p>Ik ontwikkelde samenwerkingen met studentenorganisaties om meer vrijwilligers te betrekken bij het tegengaan van eenzaamheid onder ouderen in Eindhoven.</p></article></div>
 </section>
 <section class="cv-section page-wrap" aria-labelledby="cv-title"><div><p class="eyebrow">Mijn achtergrond op een rij</p><h2 id="cv-title">Mijn cv</h2><p>Meer over mijn opleiding, werkervaring en vaardigheden. Engelstalig · september 2026 · 2 pagina’s.</p></div><div class="cv-actions"><a class="cv-button" href="${href("/documents/wob-knaap-cv.pdf")}" target="_blank" rel="noreferrer">Bekijk mijn cv (pdf) ↗</a><a class="underlined-link" href="${href("/documents/wob-knaap-cv.pdf")}" download="Wob-Knaap-CV.pdf">Download mijn cv ↓</a></div></section></main>`,
 }));
