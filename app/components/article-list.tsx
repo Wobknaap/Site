@@ -14,8 +14,9 @@ export function ArticleList({ items, compact = false }: { items: Article[]; comp
             <span className="article-number">{String(index + 1).padStart(2, "0")}</span>
             <div className="article-copy">
               <div className="article-meta">
-                <span>{article.type}{external ? ` · ${article.source}` : ""}</span>
+                <span>{article.type}{article.source !== "Eigen site" ? ` · Geschreven voor ${article.source}` : ""}</span>
                 <time>{article.date}</time>
+                {external && <span className="external-notice">Lees op {article.source} ↗<br />Opent in een nieuw tabblad</span>}
                 <div className="article-tags" aria-label="Onderwerpen">
                   {article.tags.map((tag) => <span className="article-tag" key={tag}>{tag}</span>)}
                 </div>
