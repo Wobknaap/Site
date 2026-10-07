@@ -1,30 +1,16 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
-
-export const metadata: Metadata = {
-  title: "Over mij · Wob Knaap",
-  description: "Wob Knaap studeert Data Science aan de TU/e, schrijft voor Cursor en geeft AI-workshops.",
-};
-
+export const metadata: Metadata = { title: "Over mij · Wob Knaap", description: "Over mijn achtergrond in Data Science, mijn werk met AI, schrijven en bestuurlijke ervaring." };
 export default function AboutPage() {
-  return (
-    <main id="top">
-      <SiteHeader active="over" />
-      <section className="about-page page-wrap">
-        <div className="about-copy">
-          <h1 className="handwritten-heading"><img className="torn-paper" src="/images/nav-over-mij.webp" alt="Over mij" /></h1>
-          <div className="prose">
-            <p>Ik studeer Data Science aan de TU/e. Sinds 2024 schrijf ik columns voor Cursor over studentenleven, onderwijs, technologie en Eindhoven.</p>
-            <p>Op deze site houd ik mijn columns en langere artikelen bij, waaronder mijn stukken voor <a href="https://deaiworkshop.nl/">De AI Workshop</a>.</p>
-            <p>Daarnaast ontwikkel en geef ik AI-workshops voor bedrijven, overheden en onderwijsinstellingen.</p>
-          </div>
-        </div>
-        <figure>
-          <img src="/images/wob-knaap.jpg" alt="Portret van Wob Knaap" />
-          <figcaption>Wob Knaap · 2024</figcaption>
-        </figure>
-      </section>
-      <SiteFooter />
-    </main>
-  );
+  return <main id="top"><SiteHeader active="over" />
+<section className="about-page page-wrap">
+  <div className="about-copy"><h1 className="handwritten-heading"><img className="torn-paper" src="/images/nav-over-mij.webp" alt="Over mij" /></h1>
+  <div className="prose"><p>Ik ben Wob Knaap. Ik ben geïnteresseerd in wat technologie mogelijk maakt, maar ook in de keuzes die mensen en organisaties ermee maken. Daarom combineer ik Data Science met AI-workshops, schrijven en bestuurlijke ervaring.</p><p>Ik studeer Data Science aan de TU/e en Tilburg University. In mijn bacheloronderzoek onderzocht ik met NLP en topic modeling hoe de context van misleiding samenhangt met de thema’s in taal. Daarnaast bouw ik eigen projecten, zoals een dashboard voor supermarktkoopjes.</p><p>Bij <a href="https://deaiworkshop.nl/">De AI Workshop</a> werk ik sinds 2023 aan commercie, organisatie en training. Als eerste medewerker hielp ik de organisatie groeien. Ik onderhoud klantcontact, coördineer trainers en geef workshops aan bedrijven, overheden en onderwijsinstellingen.</p><p>Schrijven is een andere manier waarop ik mijn interesses volg. Voor Cursor schrijf ik columns over studentenleven, onderwijs en maatschappelijke onderwerpen. Voor De AI Workshop schrijf ik over ontwikkelingen in AI en wat die in de praktijk betekenen.</p></div></div>
+  <figure><img src="/images/wob-knaap.jpg" alt="Portret van Wob Knaap" /><figcaption>Wob Knaap · 2024</figcaption></figure>
+</section>
+<section className="experience-section page-wrap" aria-labelledby="experience-title"><div className="personal-section-heading"><div><p className="eyebrow">Naast studie en werk</p><h2 id="experience-title">Organiseren en verantwoordelijkheid nemen</h2></div></div>
+  <div className="experience-grid"><article><p className="eyebrow">2023–2024</p><h3>Praeses van het Eindhovens Studenten Corps</h3><p>Ik leidde het fulltime bestuur van een vereniging met ruim 400 leden. Ik droeg de eindverantwoordelijkheid voor strategie, dagelijkse organisatie, financiën en externe vertegenwoordiging.</p></article><article><p className="eyebrow">2021–2022</p><h3>Voorzitter van Business Core Eindhoven</h3><p>Ik leidde de commissie die twee grote carrière-evenementen organiseerde, naast bedrijfslunches en case-avonden. Daarbij bracht ik studenten en bedrijven bij elkaar.</p></article><article><p className="eyebrow">2023–2025</p><h3>Voorzitter en Raad van Advies bij DAS</h3><p>Bij universiteitsraadpartij De Ambitieuze Student was ik eerst voorzitter en vervolgens lid van de Raad van Advies. Ik werkte mee aan de strategie en continuïteit van de organisatie.</p></article><article><p className="eyebrow">2022–2023</p><h3>Vrijwilligerscoördinator bij Oma’s Soep</h3><p>Ik ontwikkelde samenwerkingen met studentenorganisaties om meer vrijwilligers te betrekken bij het tegengaan van eenzaamheid onder ouderen in Eindhoven.</p></article></div>
+</section>
+<section className="cv-section page-wrap" aria-labelledby="cv-title"><div><p className="eyebrow">Mijn achtergrond op een rij</p><h2 id="cv-title">Mijn cv</h2><p>Meer over mijn opleiding, werkervaring en vaardigheden. Engelstalig · september 2026 · 2 pagina’s.</p></div><div className="cv-actions"><a className="cv-button" href="/documents/wob-knaap-cv.pdf" target="_blank" rel="noreferrer">Bekijk mijn cv (pdf) ↗</a><a className="underlined-link" href="/documents/wob-knaap-cv.pdf" download="Wob-Knaap-CV.pdf">Download mijn cv ↓</a></div></section>
+<SiteFooter /></main>;
 }

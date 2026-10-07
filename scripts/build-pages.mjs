@@ -71,7 +71,7 @@ function layout({ title, description, active, body, embedPdf = false }) {
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src ${embedPdf ? "'self'" : "'none'"}; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src ${embedPdf ? "'self'" : "'none'"}; script-src 'none'">
   <title>${escapeHtml(title)}</title>
   <link rel="icon" href="${href("/favicon.svg")}">
-  <link rel="stylesheet" href="${href("/assets/site-v24.css")}">
+  <link rel="stylesheet" href="${href("/assets/site-v25.css")}">
 </head>
 <body>${header(active)}${body}${footer()}</body>
 </html>`;
@@ -94,7 +94,7 @@ function articleList(items) {
     return `<article class="article-row">
       <span class="article-number">${String(index + 1).padStart(2, "0")}</span>
       <div class="article-copy">
-        <div class="article-meta"><span>${escapeHtml(article.type)}${external ? ` · ${escapeHtml(article.source)}` : ""}</span><time>${escapeHtml(article.date)}</time><div class="article-tags" aria-label="Onderwerpen">${article.tags.map((tag) => `<span class="article-tag">${escapeHtml(tag)}</span>`).join("")}</div></div>
+        <div class="article-meta"><span>${escapeHtml(article.type)}${article.source !== "Eigen site" ? ` · Geschreven voor ${escapeHtml(article.source)}` : ""}</span><time>${escapeHtml(article.date)}</time>${external ? `<span class="external-notice">Lees op ${escapeHtml(article.source)} ↗<br>Opent in een nieuw tabblad</span>` : ""}<div class="article-tags" aria-label="Onderwerpen">${article.tags.map((tag) => `<span class="article-tag">${escapeHtml(tag)}</span>`).join("")}</div></div>
         <h2><a href="${escapeHtml(url)}"${externalProps}>${articleTitle(article)}</a></h2>
         <p>${escapeHtml(article.excerpt)}</p>
       </div>
@@ -121,15 +121,33 @@ const staticCss = sourceCss
   .replaceAll("var(--font-geist-sans)", "Arial, sans-serif")
   .replaceAll("var(--font-geist-mono)", '"Courier New", monospace')
   .replaceAll('url("/images/', 'url("../images/');
-await writeFile(path.join(outputRoot, "assets/site-v24.css"), staticCss);
+await writeFile(path.join(outputRoot, "assets/site-v25.css"), staticCss);
 await writeFile(path.join(outputRoot, ".nojekyll"), "");
 await writeFile(path.join(outputRoot, "robots.txt"), `User-agent: *\nAllow: ${href("/")}\nDisallow: ${href("/beheer/")}\n`);
 
+const featuredArticles = [articles.find(a => a.source === "De AI Workshop"), articles.find(a => a.source === "Cursor")].filter(Boolean);
 await writeRoute("/", layout({
-  title: "Wob Knaap · artikelen en projecten",
-  description: "Artikelen en persoonlijke projecten van Wob Knaap.",
+  title: "Wob Knaap · data, AI en de wereld daaromheen",
+  description: "Ik ben Wob Knaap. Ik schrijf, bouw en onderzoek op het snijvlak van data, AI en maatschappij.",
   active: "start",
-  body: `<main id="top"><nav class="home-directory page-wrap" aria-label="Inhoud"><a href="${href("/artikelen/")}"><img class="torn-paper" src="${href("/images/nav-artikelen.webp")}" alt="Artikelen"></a><a href="${href("/projecten/")}"><img class="torn-paper" src="${href("/images/nav-projecten.webp")}" alt="Persoonlijke projecten"></a></nav></main>`,
+  body: `<main id="top"><section class="personal-intro page-wrap" aria-labelledby="intro-title">
+  <div class="personal-copy">
+    <p class="eyebrow">Data, AI en de wereld daaromheen</p>
+    <h1 id="intro-title">Hoi, ik ben Wob.</h1>
+    <p class="personal-lead">Ik schrijf, bouw en onderzoek om beter te begrijpen hoe technologie ons leven verandert.</p>
+    <p>Ik studeer Data Science aan de TU/e en Tilburg University. Bij De AI Workshop maak ik AI praktisch voor organisaties; voor Cursor schrijf ik over het studentenleven, onderwijs en de wereld daarbuiten.</p>
+    <p>Hier komen die interesses samen: in artikelen, eigen projecten en onderzoek. Van taalmodellen tot de aanbiedingen bij de supermarkt.</p>
+    <a class="underlined-link" href="${href("/over/")}">Meer over mij en mijn ervaring →</a>
+  </div>
+  <figure class="personal-portrait"><img src="${href("/images/wob-knaap.jpg")}" alt="Portret van Wob Knaap" width="600" height="750" /><figcaption>Wob Knaap · Eindhoven</figcaption></figure>
+</section>
+<section class="selected-work page-wrap" aria-labelledby="work-title">
+  <div class="personal-section-heading"><div><p class="eyebrow">Van nieuwsgierigheid naar een project</p><h2 id="work-title">Wat ik maak en onderzoek</h2></div><a class="underlined-link" href="${href("/projecten/")}">Alle projecten →</a></div>
+  <div class="selected-grid">
+    <article class="selected-card"><a class="work-image" href="${href("/projecten/appie-sniper/")}" aria-label="Bekijk Appie Sniper"><img src="${href("/images/appie/dashboard.webp")}" alt="Het Appie Sniper-dashboard met aanbiedingen van Albert Heijn" loading="lazy" /></a><p class="eyebrow">Persoonlijk project · Data &amp; web</p><h3><a href="${href("/projecten/appie-sniper/")}">Appie Sniper</a></h3><p>Wanneer vind je de beste supermarktkoopjes? Ik bouwde een datapipeline en dashboard om patronen in het Laatste Kans-aanbod van Albert Heijn zichtbaar te maken.</p><a class="underlined-link" href="${href("/projecten/appie-sniper/")}">Bekijk het project →</a></article>
+    <article class="selected-card"><a class="work-image research-image" href="${href("/projecten/thematic-structures-of-deception/")}" aria-label="Bekijk mijn onderzoek naar taal en misleiding"><img src="${href("/images/project-titles/thematic-structures-of-deception.webp")}" alt="Thematic Structures of Deception" loading="lazy" /></a><p class="eyebrow">Bacheloronderzoek · Taal &amp; AI</p><h3><a href="${href("/projecten/thematic-structures-of-deception/")}">Wat taal over leugens vertelt</a></h3><p>Voor mijn bacheloronderzoek gebruikte ik NLP en topic modeling om te onderzoeken hoe de context van een leugen samenhangt met de onderwerpen waarover mensen schrijven.</p><a class="underlined-link" href="${href("/projecten/thematic-structures-of-deception/")}">Bekijk het onderzoek →</a></article>
+  </div>
+</section><section class="home-writing page-wrap" aria-labelledby="writing-title"><div class="personal-section-heading"><div><p class="eyebrow">Ideeën op papier</p><h2 id="writing-title">Wat ik schrijf</h2></div><a class="underlined-link" href="${href("/artikelen/")}">Alle artikelen →</a></div><p class="section-description">Ik schrijf over AI voor De AI Workshop en columns voor Cursor. Bij elk stuk staat waar je het kunt lezen.</p>${articleList(featuredArticles)}</section></main>`,
 }));
 
 await writeRoute("/artikelen", layout({
@@ -171,9 +189,17 @@ await writeRoute("/projecten/thematic-structures-of-deception", layout({
 
 await writeRoute("/over", layout({
   title: "Over mij · Wob Knaap",
-  description: "Wob Knaap studeert Data Science aan de TU/e, schrijft voor Cursor en geeft AI-workshops.",
+  description: "Over mijn achtergrond in Data Science, mijn werk met AI, schrijven en bestuurlijke ervaring.",
   active: "over",
-  body: `<main id="top"><section class="about-page page-wrap"><div class="about-copy"><h1 class="handwritten-heading"><img class="torn-paper" src="${href("/images/nav-over-mij.webp")}" alt="Over mij"></h1><div class="prose"><p>Ik studeer Data Science aan de TU/e. Sinds 2024 schrijf ik columns voor Cursor over studentenleven, onderwijs, technologie en Eindhoven.</p><p>Op deze site houd ik mijn columns en langere artikelen bij, waaronder mijn stukken voor <a href="https://deaiworkshop.nl/">De AI Workshop</a>.</p><p>Daarnaast ontwikkel en geef ik AI-workshops voor bedrijven, overheden en onderwijsinstellingen.</p></div></div><figure><img src="${href("/images/wob-knaap.jpg")}" alt="Portret van Wob Knaap"><figcaption>Wob Knaap · 2024</figcaption></figure></section></main>`,
+  body: `<main id="top"><section class="about-page page-wrap">
+  <div class="about-copy"><h1 class="handwritten-heading"><img class="torn-paper" src="${href("/images/nav-over-mij.webp")}" alt="Over mij" /></h1>
+  <div class="prose"><p>Ik ben Wob Knaap. Ik ben geïnteresseerd in wat technologie mogelijk maakt, maar ook in de keuzes die mensen en organisaties ermee maken. Daarom combineer ik Data Science met AI-workshops, schrijven en bestuurlijke ervaring.</p><p>Ik studeer Data Science aan de TU/e en Tilburg University. In mijn bacheloronderzoek onderzocht ik met NLP en topic modeling hoe de context van misleiding samenhangt met de thema’s in taal. Daarnaast bouw ik eigen projecten, zoals een dashboard voor supermarktkoopjes.</p><p>Bij <a href="https://deaiworkshop.nl/">De AI Workshop</a> werk ik sinds 2023 aan commercie, organisatie en training. Als eerste medewerker hielp ik de organisatie groeien. Ik onderhoud klantcontact, coördineer trainers en geef workshops aan bedrijven, overheden en onderwijsinstellingen.</p><p>Schrijven is een andere manier waarop ik mijn interesses volg. Voor Cursor schrijf ik columns over studentenleven, onderwijs en maatschappelijke onderwerpen. Voor De AI Workshop schrijf ik over ontwikkelingen in AI en wat die in de praktijk betekenen.</p></div></div>
+  <figure><img src="${href("/images/wob-knaap.jpg")}" alt="Portret van Wob Knaap" /><figcaption>Wob Knaap · 2024</figcaption></figure>
+</section>
+<section class="experience-section page-wrap" aria-labelledby="experience-title"><div class="personal-section-heading"><div><p class="eyebrow">Naast studie en werk</p><h2 id="experience-title">Organiseren en verantwoordelijkheid nemen</h2></div></div>
+  <div class="experience-grid"><article><p class="eyebrow">2023–2024</p><h3>Praeses van het Eindhovens Studenten Corps</h3><p>Ik leidde het fulltime bestuur van een vereniging met ruim 400 leden. Ik droeg de eindverantwoordelijkheid voor strategie, dagelijkse organisatie, financiën en externe vertegenwoordiging.</p></article><article><p class="eyebrow">2021–2022</p><h3>Voorzitter van Business Core Eindhoven</h3><p>Ik leidde de commissie die twee grote carrière-evenementen organiseerde, naast bedrijfslunches en case-avonden. Daarbij bracht ik studenten en bedrijven bij elkaar.</p></article><article><p class="eyebrow">2023–2025</p><h3>Voorzitter en Raad van Advies bij DAS</h3><p>Bij universiteitsraadpartij De Ambitieuze Student was ik eerst voorzitter en vervolgens lid van de Raad van Advies. Ik werkte mee aan de strategie en continuïteit van de organisatie.</p></article><article><p class="eyebrow">2022–2023</p><h3>Vrijwilligerscoördinator bij Oma’s Soep</h3><p>Ik ontwikkelde samenwerkingen met studentenorganisaties om meer vrijwilligers te betrekken bij het tegengaan van eenzaamheid onder ouderen in Eindhoven.</p></article></div>
+</section>
+<section class="cv-section page-wrap" aria-labelledby="cv-title"><div><p class="eyebrow">Mijn achtergrond op een rij</p><h2 id="cv-title">Mijn cv</h2><p>Meer over mijn opleiding, werkervaring en vaardigheden. Engelstalig · september 2026 · 2 pagina’s.</p></div><div class="cv-actions"><a class="cv-button" href="${href("/documents/wob-knaap-cv.pdf")}" target="_blank" rel="noreferrer">Bekijk mijn cv (pdf) ↗</a><a class="underlined-link" href="${href("/documents/wob-knaap-cv.pdf")}" download="Wob-Knaap-CV.pdf">Download mijn cv ↓</a></div></section></main>`,
 }));
 
 for (const article of articles.filter((item) => item.status === "published")) {
