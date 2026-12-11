@@ -181,7 +181,7 @@ await writeRoute("/projecten/thematic-structures-of-deception", layout({
  body: `<main id="top"><article class="case-study page-wrap">
  <a class="back-link" href="${href("/projecten/")}">← Persoonlijke projecten</a>
  <header class="case-intro"><p class="eyebrow">Bacheloronderzoek · TU/e · Data Science</p><h1>${escapeHtml(bep.title)}</h1><p class="bep-subtitle">${escapeHtml(bep.subtitle)}</p><p class="article-deck">${escapeHtml(bep.intro)}</p></header>
- <section class="case-copy bep-summary" aria-label="Over het onderzoek">${bep.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("")}<div class="article-tags">${bep.tags.map(t=>`<span class="article-tag">${escapeHtml(t)}</span>`).join("")}</div></section>
+ <section class="case-copy bep-summary" aria-label="Over het onderzoek">${bep.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("")}</section>
  <section class="bep-document" aria-labelledby="document-title"><h2 id="document-title">Lees de volledige scriptie</h2><p>Engelstalig · ${bep.pages} pagina’s · Inclusief alle figuren en bijlagen</p><div class="case-links"><a class="underlined-link" href="${href(bep.pdf)}" target="_blank" rel="noreferrer">Open de PDF ↗</a><a class="underlined-link" href="${href(bep.pdf)}" download="Wob-Knaap-BEP.pdf">Download de scriptie ↓</a><a class="underlined-link" href="${escapeHtml(bep.codeUrl)}">Code op GitHub ↗</a></div><p class="pdf-help">Wordt de PDF niet weergegeven? Open of download de scriptie via de links hierboven.</p><iframe class="pdf-viewer" src="${href(bep.pdf)}#view=FitH" title="Volledige bachelorscriptie van Wob Knaap, inclusief figuren en bijlagen" loading="lazy"></iframe></section>
  </article></main>`,
 }));
