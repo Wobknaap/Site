@@ -246,7 +246,7 @@ const cleanSupermarket = text => String(text)
   .replace(/Bonusacties/gi, "andere aanbiedingen");
 const supermarket = `<a class="back" href="#projecten">← projecten</a>
 <p class="name">${escapeHtml(study.title)}</p>
-<p>${escapeHtml(cleanSupermarket(study.intro))}</p>
+<p>Voor dit project verzamelde en analyseerde ik gegevens over afgeprijsde producten in een supermarkt.</p>
 <h2>${escapeHtml(study.buildTitle)}</h2>
 ${study.build.map(text => `<p>${escapeHtml(cleanSupermarket(text))}</p>`).join("")}
 ${study.figures.map(figure => `<h2>${escapeHtml(figure.title)}</h2><p>${escapeHtml(figure.text)}</p><img class="project-figure" src="${href("/assets/grafieken/" + figure.image + ".svg")}" alt="${escapeHtml(figure.alt)}">`).join("")}
@@ -262,14 +262,14 @@ ${bep.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join("")}
 newHome = replaceSection(newHome, "appie-sniper", supermarket);
 newHome = replaceSection(newHome, "thematic-structures-of-deception", research);
 newHome = replaceSection(newHome, "projecten", `<ul>
-<li><a href="#appie-sniper">Supermarktkoopjes</a><p>Een datapipeline en dashboard brengen afgeprijsde producten en patronen in het aanbod in beeld.</p></li>
+<li><a href="#appie-sniper">Supermarktaanbod</a><p>Ik verzamelde gegevens over afgeprijsde producten en onderzocht hoe het aanbod per dag veranderde.</p></li>
 <li><a href="#thematic-structures-of-deception">${escapeHtml(bep.title)}</a><p>${escapeHtml(projects[1].description)}</p></li>
 </ul>`);
 newHome = newHome.replace("</style>", ".project-figure{display:block;width:100%;height:auto;margin:1.5rem 0}.project-tags{font:13px/1.6 system-ui;color:#607958}section h2{font:20px/1.3 Constantia,serif;margin:2rem 0 .4rem}</style>");
 await mkdir(path.join(outputRoot, "assets/grafieken"), { recursive: true });
 for (const figure of study.figures) {
   let svg = await readFile(path.join(projectRoot, "public/images/appie", figure.image + ".svg"), "utf8");
-  svg = cleanSupermarket(svg).replace(/Albert Heijn/gi, "supermarkt").replace(/Laatste Kans/gi, "afgeprijsde producten").replace(/Woenselse Markt/gi, "supermarkt").replace(/Appie Sniper/gi, "Supermarktkoopjes").replace(/Alle productnamen beginnen met AH\./gi, "").replace(/\bAH\b\s*/g, "");
+  svg = cleanSupermarket(svg).replace(/Albert Heijn/gi, "supermarkt").replace(/Laatste Kans/gi, "afgeprijsde producten").replace(/Woenselse Markt/gi, "supermarkt").replace(/Appie Sniper/gi, "Supermarktaanbod").replace(/Alle productnamen beginnen met AH\./gi, "").replace(/\bAH\b\s*/g, "");
   await writeFile(path.join(outputRoot, "assets/grafieken", figure.image + ".svg"), svg);
 }
 await writeFile(path.join(outputRoot, "index.html"), newHome);
