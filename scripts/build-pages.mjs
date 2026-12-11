@@ -251,7 +251,7 @@ const supermarket = `<a class="back" href="#projecten">← projecten</a>
 ${study.build.map(text => `<p>${escapeHtml(cleanSupermarket(text))}</p>`).join("")}
 ${study.figures.map(figure => `<h2>${escapeHtml(figure.title)}</h2><p>${escapeHtml(figure.text)}</p><img class="project-figure" src="${href("/assets/grafieken/" + figure.image + ".svg")}" alt="${escapeHtml(figure.alt)}">`).join("")}
 <h2>Over de analyse</h2><p>${escapeHtml(study.method)}</p>
-<p class="project-tags">${escapeHtml(study.stack.join(" · "))}</p>`;
+`;
 const research = `<a class="back" href="#projecten">← projecten</a>
 <p class="name">${escapeHtml(bep.title)}</p>
 <p>${escapeHtml(bep.intro)}</p>
