@@ -239,3 +239,43 @@ const ownArticles = visibleArticles.filter(article => article.source === "Eigen 
 newHome = replaceSection(newHome, "personal", ownArticles.length ? `<ul>${articleRows(ownArticles)}</ul>` : "<p>Er zijn nog geen persoonlijke stukken.</p>");
 await writeFile(path.join(outputRoot, "index.html"), newHome);
 
+const cleanSupermarket = text => String(text)
+  .replace(/Laatste Kans-aanbod bij Albert Heijn/gi, "afgeprijsde producten bij een supermarkt")
+  .replace(/Laatste Kans-aanbod/gi, "aanbod van afgeprijsde producten")
+  .replace(/Woenselse Markt in Eindhoven/gi, "een supermarkt")
+  .replace(/Bonusacties/gi, "andere aanbiedingen");
+const supermarket = `<a class="back" href="#projecten">← projecten</a>
+<p class="name">${escapeHtml(study.title)}</p>
+<p>${escapeHtml(cleanSupermarket(study.intro))}</p>
+<h2>${escapeHtml(study.buildTitle)}</h2>
+${study.build.map(text => `<p>${escapeHtml(cleanSupermarket(text))}</p>`).join("")}
+${study.figures.map(figure => `<h2>${escapeHtml(figure.title)}</h2><p>${escapeHtml(figure.text)}</p><img class="project-figure" src="${href("/assets/grafieken/" + figure.image + ".svg")}" alt="${escapeHtml(figure.alt)}">`).join("")}
+<h2>Over de analyse</h2><p>${escapeHtml(study.method)}</p>
+<p class="project-tags">${escapeHtml(study.stack.join(" · "))}</p>`;
+const research = `<a class="back" href="#projecten">← projecten</a>
+<p class="name">${escapeHtml(bep.title)}</p>
+<p>${escapeHtml(bep.intro)}</p>
+${bep.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join("")}
+<p><a href="${href(bep.pdf)}">Lees de volledige scriptie (pdf) ↗</a></p>
+<p><a href="${escapeHtml(bep.codeUrl)}">Bekijk de code ↗</a></p>
+<p class="project-tags">${escapeHtml(bep.tags.join(" · "))}</p>`;
+newHome = replaceSection(newHome, "appie-sniper", supermarket);
+newHome = replaceSection(newHome, "thematic-structures-of-deception", research);
+newHome = replaceSection(newHome, "projecten", `<ul>
+<li><a href="#appie-sniper">Supermarktkoopjes</a><p>Een datapipeline en dashboard brengen afgeprijsde producten en patronen in het aanbod in beeld.</p></li>
+<li><a href="#thematic-structures-of-deception">${escapeHtml(bep.title)}</a><p>${escapeHtml(projects[1].description)}</p></li>
+</ul>`);
+newHome = newHome.replace("</style>", ".project-figure{display:block;width:100%;height:auto;margin:1.5rem 0}.project-tags{font:13px/1.6 system-ui;color:#607958}section h2{font:20px/1.3 Constantia,serif;margin:2rem 0 .4rem}</style>");
+await mkdir(path.join(outputRoot, "assets/grafieken"), { recursive: true });
+for (const figure of study.figures) {
+  let svg = await readFile(path.join(projectRoot, "public/images/appie", figure.image + ".svg"), "utf8");
+  svg = cleanSupermarket(svg).replace(/Albert Heijn/gi, "supermarkt").replace(/Laatste Kans/gi, "afgeprijsde producten").replace(/Woenselse Markt/gi, "supermarkt").replace(/Appie Sniper/gi, "Supermarktkoopjes").replace(/Alle productnamen beginnen met AH\./gi, "").replace(/\bAH\b\s*/g, "");
+  await writeFile(path.join(outputRoot, "assets/grafieken", figure.image + ".svg"), svg);
+}
+await writeFile(path.join(outputRoot, "index.html"), newHome);
+await writeRoute("/projecten", newHome);
+await writeRoute("/projecten/appie-sniper", newHome.replace('<script>', '<script>if (!location.hash) location.replace("' + href("/") + '#appie-sniper");'));
+await writeRoute("/projecten/thematic-structures-of-deception", newHome.replace('<script>', '<script>if (!location.hash) location.replace("' + href("/") + '#thematic-structures-of-deception");'));
+
+
+
