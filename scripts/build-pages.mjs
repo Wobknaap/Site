@@ -231,7 +231,7 @@ function replaceSection(html, id, body) {
   const pattern = new RegExp("<section id=['\\x22]" + id + "['\\x22][^>]*>[\\s\\S]*?</section>");
   return html.replace(pattern, `<section id="${id}" hidden>${body}</section>`);
 }
-let newHome = template.replace("__PORTRAIT__", href("/images/wob-knaap.jpg"));
+let newHome = template.replace("__PORTRAIT__", href("/images/profielfoto-tijdelijk.png"));
 newHome = replaceSection(newHome, "all", `<ul>${articleRows(visibleArticles)}</ul>`);
 newHome = replaceSection(newHome, "cursor", `<ul>${articleRows(visibleArticles.filter(article => article.source === "Cursor"))}</ul>`);
 newHome = replaceSection(newHome, "daw", `<ul>${articleRows(visibleArticles.filter(article => article.source === "De AI Workshop"))}</ul>`);
