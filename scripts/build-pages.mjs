@@ -258,7 +258,7 @@ const research = `<a class="back" href="#projecten">← projecten</a>
 ${bep.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join("")}
 <p><a href="${href(bep.pdf)}">Lees de volledige scriptie (pdf) ↗</a></p>
 <p><a href="${escapeHtml(bep.codeUrl)}">Bekijk de code ↗</a></p>
-<p class="project-tags">${escapeHtml(bep.tags.join(" · "))}</p>`;
+`;
 newHome = replaceSection(newHome, "appie-sniper", supermarket);
 newHome = replaceSection(newHome, "thematic-structures-of-deception", research);
 newHome = replaceSection(newHome, "projecten", `<ul>
