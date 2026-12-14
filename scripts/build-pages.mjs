@@ -201,7 +201,7 @@ await writeRoute("/over", layout({
 <section class="cv-section page-wrap" aria-labelledby="cv-title"><div><p class="eyebrow">Mijn achtergrond op een rij</p><h2 id="cv-title">Mijn cv</h2><p>Meer over mijn opleiding, werkervaring en vaardigheden. Engelstalig · september 2026 · 2 pagina’s.</p></div><div class="cv-actions"><a class="cv-button" href="${href("/documents/wob-knaap-cv.pdf")}" target="_blank" rel="noreferrer">Bekijk mijn cv (pdf) ↗</a><a class="underlined-link" href="${href("/documents/wob-knaap-cv.pdf")}" download="Wob-Knaap-CV.pdf">Download mijn cv ↓</a></div></section></main>`,
 }));
 
-for (const article of articles.filter((item) => item.status === "published")) {
+for (const article of articles.filter((item) => item.status === "published" && item.source !== "Eigen site")) {
   await writeRoute(`/artikelen/${article.slug}`, layout({
     title: `${article.title} · Wob Knaap`,
     description: article.excerpt,
@@ -277,5 +277,61 @@ await writeRoute("/projecten", newHome);
 await writeRoute("/projecten/appie-sniper", newHome.replace('<script>', '<script>if (!location.hash) location.replace("' + href("/") + '#appie-sniper");'));
 await writeRoute("/projecten/thematic-structures-of-deception", newHome.replace('<script>', '<script>if (!location.hash) location.replace("' + href("/") + '#thematic-structures-of-deception");'));
 
+// Personal essays share the typography and palette of the home page.
+function personalBlock(block) {
+  if (block === "* * *") {
+    return '<div class="break" role="separator"><span aria-hidden="true">* * *</span></div>';
+  }
+  if (block.startsWith("![")) {
+    const figures = block.split("\n").map(line => {
+      const match = /^!\[([^\]]+)\]\((\/images\/[a-z0-9/-]+\.(?:png|webp|jpg))\)$/.exec(line);
+      if (!match) throw new Error("Ongeldige afbeelding: " + line);
+      const caption = escapeHtml(match[1]);
+      const alt = escapeHtml(match[1].split(":")[0]);
+      return `<figure><button type="button" aria-label="Vergroot ${alt}"><img width="295" height="639" src="${href(match[2])}" alt="${alt}"></button><figcaption>${caption}</figcaption></figure>`;
+    });
+    return `<div class="shots" role="group" aria-label="Afbeeldingen">${figures.join("")}</div>`;
+  }
+  return markdown(block);
+}
 
+function personalPage(article) {
+  const [body, sources] = article.body.split("\n\n## Bronnen\n\n");
+  const back = `<a class="back" href="${href("/#personal")}">← personal</a>`;
+  const baseStyle = template.split("<style>")[1].split("</style>")[0];
+  return `<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(article.title)} · Wob Knaap</title>
+<meta name="description" content="${escapeHtml(article.excerpt)}">
+<style>${baseStyle}</style>
+<link rel="stylesheet" href="${href("/assets/personal.css")}">
+</head>
+<body class="reading" id="top"><main><article>
+<div class="byline"><a class="author" href="${href("/#all")}"><img src="${href("/images/profielfoto-tijdelijk.png")}" alt="">Wob Knaap</a>${back}</div>
+<h1>${escapeHtml(article.title)}</h1><time>${escapeHtml(article.date)}</time>
+${body.trim().split(/\n{2,}/).map(personalBlock).join("\n")}
+${sources ? '<div class="refs"><h2>Bronnen</h2>' + markdown(sources) + '</div>' : ''}
+<footer>${back}<a class="back" href="#top">Naar boven ↑</a></footer>
+</article></main>
+<dialog aria-label="Vergrote afbeelding"><button><img alt="">Sluiten ×</button></dialog>
+<script>
+const box = document.querySelector("dialog");
+for (const button of document.querySelectorAll("figure button")) {
+  button.onclick = () => {
+    const img = button.querySelector("img");
+    box.querySelector("img").src = img.src;
+    box.querySelector("img").alt = img.alt;
+    box.showModal();
+  };
+}
+box.onclick = () => box.close();
+</script>
+</body></html>`;
+}
 
+await cp(path.join(projectRoot, "app/personal.css"), path.join(outputRoot, "assets/personal.css"));
+for (const article of ownArticles.filter(item => item.status === "published")) {
+  await writeRoute("/artikelen/" + article.slug, personalPage(article));
+}

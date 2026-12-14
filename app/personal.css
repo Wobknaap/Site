@@ -1,0 +1,38 @@
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{background-position:center top;background-size:100% 720px;background-repeat:no-repeat}
+body.reading>header,body.reading>nav{display:none}
+body.reading{background-image:radial-gradient(ellipse 500px 320px at 50% 0%,#dae5be99,transparent 100%)}
+body.reading main{width:min(640px,calc(100% - 44px));max-width:640px;margin-top:0}
+article .byline{display:flex;align-items:center;justify-content:space-between;margin:38px 0 42px;border-bottom:1px solid #c3d2b8;padding-bottom:18px}
+.byline .author{display:flex;align-items:center;gap:12px;font:500 21px/1.2 Constantia,Palatino,serif;letter-spacing:-.03em;color:#233c30}
+.author img{border-radius:50%;width:44px;height:44px;object-fit:cover;box-shadow:0 0 0 2px #f6f7ec}
+.byline .back{margin:0;font:14px/1.4 Consolas,monospace}
+article h1{font:500 clamp(33px,6.6vw,51px)/1.1 Constantia,"Palatino Linotype",Palatino,serif;letter-spacing:-.045em;margin:0 0 10px;text-wrap:balance}
+article time{display:block;color:#536c50;font:14px/1.5 "Segoe UI",sans-serif;margin-bottom:32px}
+article>p{font:20px/1.6 Constantia,"Palatino Linotype",Palatino,serif;margin:0 0 1.15em;text-wrap:pretty}
+article>.break{margin:1.75rem auto;text-align:center;color:#607958;font:22px/1 Constantia,Georgia,serif;word-spacing:.28em;padding-top:.28em}
+article>p a,article .refs a{text-decoration:underline;text-decoration-color:#87a27b;text-underline-offset:.18em;text-decoration-thickness:1px;color:#315d3b}
+article a:hover{color:#14391e;text-decoration-color:currentColor}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:2.1rem auto 2.4rem}
+figure{margin:0}
+figure button{display:block;border:0;background:transparent;padding:0;width:100%;cursor:zoom-in;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:12px}
+figcaption{font:14px/1.5 "Segoe UI",sans-serif;color:#426046;margin:.8em 0 0}
+.refs{margin:44px 0 30px;padding:26px 0;border-block:1px solid #c3d2b8}
+.refs h2{margin:0 0 16px;font:500 26px/1.2 Constantia,Palatino,serif;letter-spacing:-.03em}
+.refs p{font:15px/1.55 "Segoe UI",sans-serif;margin:12px 0}
+footer{display:flex;align-items:baseline;justify-content:space-between}
+dialog{background:transparent;padding:0;border:none;overflow:visible}
+dialog::backdrop{background:#0d2019e6}
+dialog button{cursor:zoom-out;display:block;padding:0;border:0;border-radius:15px;background:none;color:white;font:14px/1.8 "Segoe UI",sans-serif}
+dialog img{max-width:90vw;max-height:84dvh;display:block;border-radius:14px;margin:auto auto 6px}
+@media(max-width:620px){
+.shots{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding:0 22px 12px;margin:1.75rem -22px;scroll-padding-left:22px}
+figure{flex:0 0 min(68vw,245px);scroll-snap-align:start}
+article>p{font-size:19px;line-height:1.55}
+article .byline{margin:22px 0 30px;padding-bottom:14px}
+article time{margin-bottom:26px}
+.byline .author{font-size:19px;gap:9px}
+.author img{width:37px;height:37px}
+}
