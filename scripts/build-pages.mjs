@@ -297,8 +297,8 @@ function personalBlock(block) {
 
 function personalPage(article) {
   const articleBody = article.body.replace(
-    "([Spotify Engineering](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile)).",
-    "[Spotify](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile).",
+    "Gebruikers van die functie luisteren volgens Spotify bijna tien procent meer. Meer zeggenschap jaagt mensen dus niet per se weg. ([Spotify Engineering](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile)).",
+    "Gebruikers van die functie luisteren volgens [Spotify](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile) bijna tien procent meer. Meer zeggenschap jaagt mensen dus niet per se weg.",
   );
   const [body, sources] = articleBody.split("\n\n## Bronnen\n\n");
   const back = `<a class="back" href="${href("/#personal")}">← personal</a>`;
