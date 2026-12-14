@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -304,6 +305,30 @@ function personalBlock(block) {
   return markdown(block);
 }
 
+// A 1200 × 627 preview.png beside the article images is only used when sharing.
+function articlePreview(article) {
+  const imagePath = `/images/${article.slug}/preview.png`;
+  if (!existsSync(path.join(outputRoot, imagePath))) return "";
+
+  const absoluteUrl = (route) => escapeHtml(new URL(href(route), "https://wobknaap.github.io").href);
+  const image = absoluteUrl(imagePath);
+  const alt = escapeHtml(`${article.title} · Wob Knaap`);
+  return `<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Wob Knaap">
+<meta property="og:url" content="${absoluteUrl(`/artikelen/${article.slug}/`)}">
+<meta property="og:title" content="${escapeHtml(article.title)}">
+<meta property="og:description" content="${escapeHtml(article.excerpt)}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${alt}">`;
+}
+
 function personalPage(article) {
   const articleBody = article.body.replace(
     "Gebruikers van die functie luisteren volgens Spotify bijna tien procent meer. Meer zeggenschap jaagt mensen dus niet per se weg. ([Spotify Engineering](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile)).",
@@ -318,6 +343,7 @@ function personalPage(article) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(article.title)} · Wob Knaap</title>
 <meta name="description" content="${escapeHtml(article.excerpt)}">
+${articlePreview(article)}
 <style>${baseStyle}</style>
 <link rel="stylesheet" href="${href("/assets/personal.css")}">
 ${umamiScript}
