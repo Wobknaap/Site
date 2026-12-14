@@ -26,12 +26,14 @@ const escapeHtml = (value = "") => String(value)
   .replaceAll("'", "&#39;");
 
 function inlineMarkdown(value) {
-  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*([^\s*](?:[^*\n]*[^\s*])?)\*/g;
   let result = "";
   let cursor = 0;
   for (const match of value.matchAll(pattern)) {
     result += escapeHtml(value.slice(cursor, match.index));
-    result += `<a href="${escapeHtml(match[2])}" target="_blank" rel="noreferrer">${escapeHtml(match[1])}</a>`;
+    result += match[3] === undefined
+      ? `<a href="${escapeHtml(match[2])}" target="_blank" rel="noreferrer">${escapeHtml(match[1])}</a>`
+      : `<em>${escapeHtml(match[3])}</em>`;
     cursor = match.index + match[0].length;
   }
   return result + escapeHtml(value.slice(cursor));
