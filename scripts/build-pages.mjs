@@ -13,6 +13,10 @@ const projectTitleImages = JSON.parse(await readFile(path.join(projectRoot, "app
 const bep = JSON.parse(await readFile(path.join(projectRoot, "app/bep-case-study.json"), "utf8"));
 const study = JSON.parse(await readFile(path.join(projectRoot, "app/appie-case-study.json"), "utf8"));
 const projects = JSON.parse(await readFile(path.join(projectRoot, "app/projects-data.json"), "utf8"));
+const umamiScriptUrl = "https://cloud.umami.is/script.js";
+const umamiEndpoint = "https://gateway.umami.is/api/send";
+const umamiScript = `<script defer src="${umamiScriptUrl}" data-website-id="9904f791-798b-40d4-bd19-f4a3e87aec40"></script>`;
+
 const href = (value = "/") => `${basePath}${value === "/" ? "/" : value}`;
 const escapeHtml = (value = "") => String(value)
   .replaceAll("&", "&amp;")
@@ -68,10 +72,11 @@ function layout({ title, description, active, body, embedPdf = false }) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="theme-color" content="#294578">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src ${embedPdf ? "'self'" : "'none'"}; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src ${embedPdf ? "'self'" : "'none'"}; script-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src ${embedPdf ? "'self'" : "'none'"}; base-uri 'none'; form-action 'none'; connect-src ${umamiEndpoint}; frame-src ${embedPdf ? "'self'" : "'none'"}; script-src ${umamiScriptUrl}">
   <title>${escapeHtml(title)}</title>
   <link rel="icon" href="${href("/favicon.svg")}">
   <link rel="stylesheet" href="${href("/assets/site-v25.css")}">
+  ${umamiScript}
 </head>
 <body>${header(active)}${body}${footer()}</body>
 </html>`;
@@ -231,7 +236,9 @@ function replaceSection(html, id, body) {
   const pattern = new RegExp("<section id=['\\x22]" + id + "['\\x22][^>]*>[\\s\\S]*?</section>");
   return html.replace(pattern, `<section id="${id}" hidden>${body}</section>`);
 }
-let newHome = template.replace("__PORTRAIT__", href("/images/profielfoto-tijdelijk.png"));
+let newHome = template
+  .replace("<style>", `${umamiScript}<style>`)
+  .replace("__PORTRAIT__", href("/images/profielfoto-tijdelijk.png"));
 newHome = replaceSection(newHome, "all", `<ul>${articleRows(visibleArticles)}</ul>`);
 newHome = replaceSection(newHome, "cursor", `<ul>${articleRows(visibleArticles.filter(article => article.source === "Cursor"))}</ul>`);
 newHome = replaceSection(newHome, "daw", `<ul>${articleRows(visibleArticles.filter(article => article.source === "De AI Workshop"))}</ul>`);
@@ -311,6 +318,7 @@ function personalPage(article) {
 <meta name="description" content="${escapeHtml(article.excerpt)}">
 <style>${baseStyle}</style>
 <link rel="stylesheet" href="${href("/assets/personal.css")}">
+${umamiScript}
 </head>
 <body class="reading" id="top"><main><article>
 <div class="byline"><a class="author" href="${href("/#all")}"><img src="${href("/images/profielfoto-tijdelijk.png")}" alt="">Wob Knaap</a>${back}</div>
