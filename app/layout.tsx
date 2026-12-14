@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +11,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="nl">
-      <body>{children}</body>
+      <body>
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="9904f791-798b-40d4-bd19-f4a3e87aec40"
+          strategy="afterInteractive"
+        />
+        {children}
+      </body>
     </html>
   );
 }
