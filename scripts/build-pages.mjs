@@ -296,7 +296,11 @@ function personalBlock(block) {
 }
 
 function personalPage(article) {
-  const [body, sources] = article.body.split("\n\n## Bronnen\n\n");
+  const articleBody = article.body.replace(
+    "([Spotify Engineering](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile)).",
+    "[Spotify](https://engineering.atspotify.com/2023/10/exclude-from-your-taste-profile).",
+  );
+  const [body, sources] = articleBody.split("\n\n## Bronnen\n\n");
   const back = `<a class="back" href="${href("/#personal")}">← personal</a>`;
   const baseStyle = template.split("<style>")[1].split("</style>")[0];
   return `<!doctype html>
